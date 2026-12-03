@@ -6,7 +6,7 @@
 
 I own systems end to end: I write the spec, build it across the backend, web and desktop, and put tests and release gates around it. Lately I ship production apps for small businesses and local government in the Philippines, and I build my own tooling for AI-assisted development.
 
-**Highlights:** 300+ Playwright E2E tests gating releases (Koneksi) · ~400 Vitest & Playwright tests on a client portal (TMEcommWeb) · 1,000+ catalog items imported to a live store (Essento) · 4 languages in production (Go, TypeScript, Python, Rust)
+**Highlights:** 300+ Playwright E2E tests gating releases (Koneksi) · ~800 Vitest & Playwright tests on an accounting system (TMBooks) · 1,000+ catalog items imported to a live store (Essento) · 4 languages in production (Go, TypeScript, Python, Rust)
 
 ---
 
@@ -26,14 +26,15 @@ A macOS and Windows terminal app for Claude Code. Its **Eagle-Eye** pipeline pla
 
 *Second version of [DCTerminal](https://github.com/jtfrancisco0121/DCTerminal), a role-per-tab agent workspace with hand-offs and autopilot pipelines.*
 
-### 🛒 TMEcommWeb — B2B ordering portal · *private, client work (Torrecamps Marketing)*
-`Next.js 15` `TypeScript` `Tailwind v4` `shadcn/ui` `Drizzle` `PostgreSQL` `Auth.js v5` `Railway`
+### 📒 TMBooks — accounting system replacing Zoho Books · *private, client work (Torrecamps Marketing), in progress*
+`TypeScript` `React` `Vite` `Fastify` `tRPC` `Drizzle` `PostgreSQL` `Railway`
 
-Customer ordering portal with an admin portal that requires Zoho sign-in.
-- Registration goes through admin approval, which creates a Zoho Contact; each customer has their own price book
-- Admins create **Zoho Books draft invoices** from submitted orders, so customers can't push invoices into Zoho directly
-- Messaging (S3 attachments, Web Push), PWA, Zoho catalog and stock sync, and a **shared daily Zoho API budget**
-- About 400 Vitest and Playwright tests; Docker on Railway with migrations at release time and a health-check endpoint
+TM's own books system: sales, purchases, stock, ledger and printing in one web app, built to replace Zoho Books.
+- Every invoice posts a **balanced ledger journal** in the same database transaction; corrections are reversals only
+- **BIR-exact VAT and EWT**: money in whole centavos, taxes computed on totals and rounded once; Sales Invoice printing on A4
+- Zoho history, items and contacts imported under a **shared daily Zoho API budget**; opening balances matched to Zoho's trial balance
+- An outbox worker copies invoices to Zoho during the switchover; nightly backups, alerts, and a staging copy that refuses Zoho credentials
+- About 800 Vitest and Playwright tests behind a pre-push verify gate
 
 ### 📊 TMZohoBooksInteg — finance and operations system · *private, client work (Torrecamps Marketing)*
 `Python` `FastAPI` `WeasyPrint` `openpyxl` `Docker` `PyInstaller`
@@ -78,7 +79,7 @@ Owned **DATARK** end to end across a Go backend and TypeScript web and desktop a
 - **300+ Playwright desktop E2E tests** in CI as a release gate; promo/billing and timezone fixes; JWT/service-account APIs, OpenAPI
 
 ### Torrecamps Marketing — Software Consultant *(May 2026 – present)*
-Built and run TMEcommWeb and TMZohoBooksInteg in production on Railway (see above); from May to Oct 2026 this ran alongside the Koneksi role. Wrote specs and agent handoffs for AI-assisted delivery, with human review before every merge.
+Run TMZohoBooksInteg in production on Railway and now building TMBooks to replace Zoho Books (see above); from May to Oct 2026 this ran alongside the Koneksi role. Wrote specs and agent handoffs for AI-assisted delivery, with human review before every merge.
 
 ### Philtech Inc. — Software Engineer I *(Sept 2024 – Oct 2025)*
 Resolved production incidents with ESL, scales, SignShop and POS systems (tracked in ServiceNow); automated tag forecasting (Java 17) and ESL monitoring that catches stuck HOST→Aperion batches; built a Python queue/wait-time dashboard.
@@ -89,12 +90,12 @@ Resolved production incidents with ESL, scales, SignShop and POS systems (tracke
 
 | | Tools | Used in |
 |---|---|---|
-| **Frontend** | TypeScript, React, Next.js, Tailwind, xterm.js | Essento, TMEcommWeb, DCTerminalv2, DATARK web |
-| **Backend** | Go, Python/FastAPI, Java/Spring Boot, Rust (Tauri), JWT, OpenAPI, Asynq | DATARK (Go, Asynq), TMZohoBooksInteg (FastAPI), DCTerminalv2 (Rust), Philtech (Java 17) |
-| **Data** | PostgreSQL, SQLite, SQL Server, IBM DB2, MySQL, S3, IPFS | PostgreSQL in Essento and TMEcommWeb; S3 in DATARK |
+| **Frontend** | TypeScript, React, Next.js, Tailwind, xterm.js | Essento, TMBooks, DCTerminalv2, DATARK web |
+| **Backend** | Go, Python/FastAPI, Java/Spring Boot, Rust (Tauri), JWT, OpenAPI, Asynq | DATARK (Go, Asynq), TMBooks (Fastify, tRPC), TMZohoBooksInteg (FastAPI), DCTerminalv2 (Rust), Philtech (Java 17) |
+| **Data** | PostgreSQL, SQLite, SQL Server, IBM DB2, MySQL, S3, IPFS | PostgreSQL in Essento and TMBooks; S3 in DATARK |
 | **Desktop** | Tauri 2, Electron, PyInstaller | DCTerminalv2, DATARK desktop, TMZohoBooksInteg launcher |
-| **Integrations** | Zoho Books/Inventory, Auth.js, OAuth, Web Push, ClickUp, Claude API, n8n | TMZohoBooksInteg, TMEcommWeb, DCTerminalv2, Resibo |
-| **Delivery** | Docker, Railway, GitHub Actions, Playwright, Vitest, pytest | 300+ E2E at Koneksi; ~400 tests on TMEcommWeb; Railway for Torrecamps apps |
+| **Integrations** | Zoho Books/Inventory, Auth.js, OAuth, Web Push, ClickUp, Claude API, n8n | TMZohoBooksInteg, TMBooks, DCTerminalv2, Resibo |
+| **Delivery** | Docker, Railway, GitHub Actions, Playwright, Vitest, pytest | 300+ E2E at Koneksi; ~800 tests on TMBooks; Railway for Torrecamps apps |
 | **AI-assisted engineering** | Claude Code, Cursor, spec-to-code loops, agent handoffs, review gates | DCTerminalv2, Essento, Torrecamps delivery |
 
 ## Certifications

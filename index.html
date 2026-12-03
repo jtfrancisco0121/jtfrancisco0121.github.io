@@ -229,7 +229,7 @@ figcaption{font:12px var(--mono);color:#7d8aa3}
   .fx .row{grid-template-columns:1fr}.fx .tiles{grid-template-columns:1fr 1fr}
 }
 
-/* TMEcommWeb order pipeline, drawn */
+/* TMBooks invoice flow, drawn */
 .pipe{padding:18px;display:grid;gap:10px;background:#0b1222}
 .pipe .step{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:10px;background:#111a2e;border:1px solid var(--line-2)}
 .pipe .step i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--mono);font-style:normal;color:var(--on-accent);background:var(--accent)}
@@ -357,7 +357,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 
   <div class="grid langs">
     <div class="card lang"><div><h3>Go</h3><span class="pill">in production</span></div><p>DATARK backend at Koneksi, with Asynq workers</p></div>
-    <div class="card lang"><div><h3>TypeScript / React</h3><span class="pill">in production</span></div><p>Essento, TMEcommWeb, DCTerminalv2, DATARK web</p></div>
+    <div class="card lang"><div><h3>TypeScript / React</h3><span class="pill">in production</span></div><p>Essento, DCTerminalv2, DATARK web; TMBooks in progress</p></div>
     <div class="card lang"><div><h3>Python / FastAPI</h3><span class="pill">in production</span></div><p>TMZohoBooksInteg, Resibo</p></div>
     <div class="card lang"><div><h3>Rust / Tauri</h3><span class="pill">in production</span></div><p>DCTerminalv2 desktop app</p></div>
   </div>
@@ -369,7 +369,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 
   <div class="grid stats">
     <a class="card stat" href="#experience" style="text-decoration:none"><b>300<sup>+</sup></b><span>Playwright E2E tests gating releases at Koneksi</span></a>
-    <div class="card stat"><b>400<sup>+</sup></b><span>Vitest and Playwright tests on a client portal</span></div>
+    <div class="card stat"><b>800<sup>+</sup></b><span>Vitest and Playwright tests on a books system</span></div>
     <div class="card stat"><b>1,000<sup>+</sup></b><span>Catalog items imported to a live store</span></div>
     <div class="card stat"><b>4</b><span>Languages in production</span></div>
   </div>
@@ -540,29 +540,29 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 
   <article class="inner proj">
     <div class="copy">
-      <div class="meta"><span>[005]</span><span>CLIENT · B2B COMMERCE</span><span class="badge">Private · walkthrough on request</span></div>
-      <h3>TMEcommWeb</h3>
-      <div class="sub">Customer ordering portal · Torrecamps Marketing</div>
+      <div class="meta"><span>[005]</span><span>CLIENT · ACCOUNTING</span><span class="badge">Private · in progress</span></div>
+      <h3>TMBooks</h3>
+      <div class="sub">TM's own books system, replacing Zoho Books · Torrecamps Marketing</div>
       <ul>
-        <li>Approved registrations become Zoho Contacts, each with their own price book</li>
-        <li>Admins turn submitted orders into Zoho Books draft invoices, so customers never push invoices into Zoho directly</li>
-        <li>Messaging with S3 attachments, Web Push, and an installable PWA</li>
-        <li>Catalog and stock sync under a shared daily Zoho API budget</li>
-        <li>About 400 Vitest and Playwright tests; deployed with Docker on Railway</li>
+        <li>Sales, purchases, stock, ledger and printing in one web app</li>
+        <li>Every invoice posts a balanced journal in the same database transaction; corrections are reversals only</li>
+        <li>BIR-exact VAT and EWT: money in whole centavos, computed on totals and rounded once</li>
+        <li>Zoho history and opening balances imported under a shared daily API budget, matched to Zoho's trial balance</li>
+        <li>About 800 Vitest and Playwright tests gate every push</li>
       </ul>
-      <div class="chips"><span>Next.js 15</span><span>Drizzle</span><span>PostgreSQL</span><span>Auth.js</span><span>Railway</span></div>
+      <div class="chips"><span>React</span><span>Fastify + tRPC</span><span>Drizzle</span><span>PostgreSQL</span><span>Railway</span></div>
     </div>
     <figure>
-      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>How an order becomes an invoice</span></div>
-        <div class="pipe" role="img" aria-label="Diagram of the TMEcommWeb order flow: customer places an order, admin reviews it, the portal creates a Zoho Books draft invoice">
-          <div class="step"><i>1</i><span><b>Customer orders</b><small>Signed-in buyer, prices from their own price book</small></span><em>portal</em></div>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>What happens when an invoice is saved</span></div>
+        <div class="pipe" role="img" aria-label="Diagram of how TMBooks saves an invoice: the invoice and its BIR VAT and EWT are computed, a balanced ledger journal is posted in the same transaction, and an outbox worker copies the invoice to Zoho Books during the switchover">
+          <div class="step"><i>1</i><span><b>Invoice saved</b><small>VAT-inclusive prices, VAT and EWT computed on totals</small></span><em>web</em></div>
           <span class="down">↓</span>
-          <div class="step"><i>2</i><span><b>Admin reviews</b><small>Check stock and terms, message the buyer if needed</small></span><em>admin</em></div>
+          <div class="step"><i>2</i><span><b>Journal posted</b><small>Balanced by the database, in the same transaction</small></span><em>ledger</em></div>
           <span class="down">↓</span>
-          <div class="step hl"><i>3</i><span><b>Zoho draft invoice</b><small>Created by the portal through the Zoho Books API</small></span><em>Zoho Books</em></div>
+          <div class="step hl"><i>3</i><span><b>Copied to Zoho</b><small>Outbox worker keeps Zoho in step until the switchover</small></span><em>Zoho Books</em></div>
         </div>
       </div>
-      <figcaption>Order flow, drawn from the real process</figcaption>
+      <figcaption>Invoice flow, drawn from the real design</figcaption>
     </figure>
   </article>
 </section>
@@ -600,7 +600,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
         <a class="btn fill" href="mailto:jtfrancisco21@gmail.com?subject=Freelance%20project" data-goatcounter-click="email-freelance">Email me<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
         <ul>
           <li>Zoho Books and Inventory integrations, BIR VAT/EWT reports</li>
-          <li>Online shops and ordering portals with admin tools</li>
+          <li>Online shops and accounting systems with admin tools</li>
           <li>AI document extraction and n8n automations</li>
           <li>Deployed on Railway with tests and a health check</li>
         </ul>
@@ -614,7 +614,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
     <div class="sec-head big"><span class="tag">Experience</span><h2>Where I've worked</h2></div>
     <div class="inner job">
       <div><h3>Torrecamps Marketing</h3><span class="when">May 2026 – present</span></div>
-      <div><div class="title">Software Consultant</div><p>Built and run TMEcommWeb and TMZohoBooksInteg in production on Railway, with specs and agent handoffs and human review before every merge.</p></div>
+      <div><div class="title">Software Consultant</div><p>Run TMZohoBooksInteg in production on Railway and now building TMBooks to replace Zoho Books, with specs and agent handoffs and human review before every merge.</p></div>
     </div>
     <div class="inner job">
       <div><h3>Koneksi Inc.</h3><span class="when">Oct 2025 – Oct 2026</span></div>
